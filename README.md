@@ -1,10 +1,12 @@
 # Pirate AI
 
-A pirate that learns to find treasure in a maze. Nobody tells it the way, it figures it out by trial and error.
+A pirate that learns to find treasure in random mazes by trial and error. These are six mazes it had never seen before:
 
-![The pirate walking to the treasure](images/pirate.gif)
+![The pirate solving six mazes](images/pirate.gif)
 
-This started as a class project. The first version only won about 25% of its games. I came back to it because I learned more about agents and wanted to make this one smarter. Now it can reach the treasure from any open square.
+This started as a class project where the pirate only had one maze, and it only won about 25% of its games. I came back to it because I learned more about agents and wanted to make this one smarter. Now the walls, treasure and starting spot are random every game.
+
+In the last run it won 1,000 out of 1,000 new mazes, starting from the farthest spot each time, and took the shortest path in all of them.
 
 ## How it works
 
@@ -14,11 +16,17 @@ Every move gets a score:
 - walking into a wall: -0.5
 - finding the treasure: +1
 
-A small neural network learns which move scores best from each square (deep Q-learning). It saves past moves and trains on random ones, and it makes a random move 10% of the time so it keeps trying new paths.
+The pirate learns which move scores best (deep Q-learning). It saves past moves and trains on random ones, and it makes a random move 10% of the time so it keeps trying new paths.
 
-The last run took 1,127 games, a little under 3 minutes. It's different every time.
+The first model looked at the whole maze at once, so it just memorized it. This one learns one small rule for scoring a neighbor cell and uses it everywhere, over and over, so the scores spread out from the treasure. The idea is similar to a value iteration network. It only has 193 weights.
 
-![Win rate while training](images/win_rate.png)
+It trained on 200 mazes in about 4 minutes. It's different every time.
+
+![Wins on new mazes while training](images/win_rate.png)
+
+## Limits
+
+It's made for 8x8 mazes. I tried 16x16 without retraining and it was hit or miss, one run won almost all of them and another won none.
 
 ## Run it
 
@@ -34,12 +42,5 @@ Then click Run > Run All Cells. Tested with Python 3.13.
 ## Files
 
 - `pirate_ai.ipynb` - the model, training and results
-- `TreasureMaze.py` - the maze and its rules
+- `TreasureMaze.py` - the rules and the random mazes
 - `GameExperience.py` - stores past moves for training
-
-## What I changed
-
-- Wrote the maze and memory files, which were missing from the repo
-- Updated it for the current version of Keras
-- Sped up training, the old version ran for over 40 minutes and never solved it
-- Games end after 64 steps, so bad ones don't drag on
