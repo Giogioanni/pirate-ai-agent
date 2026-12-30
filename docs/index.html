@@ -35,6 +35,8 @@ h2{font:400 24px/1.1 Pirata,serif;margin:0 0 6px}
 .scores b{font-weight:400;text-align:right;font-variant-numeric:lining-nums tabular-nums}
 label{display:flex;gap:10px;align-items:center}input{accent-color:#a3261b;flex:1;max-width:190px}
 .end{display:flex;justify-content:space-between;align-items:center;gap:14px}.end a{white-space:nowrap}a{color:inherit}
+section{align-self:stretch;display:flex;flex-direction:column}h1{margin-top:auto}.made{margin:auto 0 0;padding-top:12px;text-align:right;font-size:17px}
+@media(min-width:821px) and (max-height:710px){body{padding:8px}main{padding-top:16px;padding-bottom:16px}h1{font-size:46px}.row{margin-bottom:10px}.scores{margin-bottom:11px}.made{padding-top:4px}}
 @media(max-width:820px){body{padding:8px}main{width:100%;grid-template-columns:minmax(0,1fr);padding:20px 16px;gap:18px}}
 </style>
 </head>
@@ -52,6 +54,7 @@ label{display:flex;gap:10px;align-items:center}input{accent-color:#a3261b;flex:1
 <div class="row"><button id="new">New map</button><button id="think" aria-pressed="false">Thinking</button></div>
 <div class="end"><label>Speed <input id="speed" type="range" min="0" max="100" value="55"></label>
 <a href="https://github.com/Giogioanni/pirate-ai-agent">See the code</a></div>
+<p class="made">Made by <a href="https://github.com/Giogioanni">Giogioanni</a></p>
 </section>
 </main>
 <template id="pirate-art"><svg viewBox="0 0 40 40"><path d="M6 18Q5 5 20 4Q35 5 34 18Z" fill="#a3261b"/><path d="M33 15l6 3-5 2 4 5-7-4z" fill="#a3261b"/><circle cx="13" cy="10" r="1.6" fill="#f1dfb3"/><circle cx="20" cy="8.5" r="1.6" fill="#f1dfb3"/><circle cx="27" cy="10" r="1.6" fill="#f1dfb3"/><path d="M7 18h26v5q0 13-13 13T7 23z" fill="#d9a066"/><path d="M6 17l28 3v2L6 19z" fill="#2f1c0c"/><circle cx="26.5" cy="23" r="4.6" fill="#2f1c0c"/><circle cx="14" cy="23" r="2" fill="#2f1c0c"/><path d="M12 30q8 5 16 0" fill="none" stroke="#2f1c0c" stroke-width="2" stroke-linecap="round"/></svg></template>
