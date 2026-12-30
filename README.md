@@ -1,8 +1,10 @@
 # Pirate AI
 
-A pirate that learns to find treasure in random mazes by trial and error. These are six mazes it had never seen before:
+A pirate that learns to find treasure in random mazes by trial and error. These are mazes it had never seen before:
 
-![The pirate solving six mazes](images/pirate.gif)
+[![The pirate finding treasure in three mazes](images/demo.gif)](https://giogioanni.github.io/pirate-ai-agent/)
+
+**[Watch it play in your browser](https://giogioanni.github.io/pirate-ai-agent/)**. You can add islands to block it and see what it thinks of each move.
 
 This started as a class project where the pirate only had one maze, and it only won about 25% of its games. I came back to it because I learned more about agents and wanted to make this one smarter. Now the walls, treasure and starting spot are random every game.
 
@@ -44,3 +46,4 @@ Then click Run > Run All Cells. Tested with Python 3.13.
 - `pirate_ai.ipynb` - the model, training and results
 - `TreasureMaze.py` - the rules and the random mazes
 - `GameExperience.py` - stores past moves for training
+- `docs/` - the page where you can watch it play
