@@ -10,27 +10,17 @@ This started as a class project where the pirate only had one maze, and it only 
 
 In the last run it won 1,000 out of 1,000 new mazes, starting from the farthest spot each time, and took the shortest path in all of them.
 
-## How it works
+## How it learns
 
-Every move gets a score:
+Every step costs 0.04 points, hitting a wall costs 0.5, and finding the treasure gives it 1. It figures out which move is worth the most from that (deep Q-learning). It saves its past moves and trains on random ones, and 10% of the time it makes a random move so it keeps trying new paths.
 
-- normal step: -0.04
-- walking into a wall: -0.5
-- finding the treasure: +1
-
-The pirate learns which move scores best (deep Q-learning). It saves past moves and trains on random ones, and it makes a random move 10% of the time so it keeps trying new paths.
-
-The first model looked at the whole maze at once, so it just memorized it. This one learns one small rule for scoring a neighbor cell and uses it everywhere, over and over, so the scores spread out from the treasure. The idea is similar to a value iteration network. It only has 193 weights.
-
-It trained on 200 mazes in about 4 minutes. It's different every time.
+My first model looked at the whole maze at once, so it just memorized it. This one learns one small rule for scoring the cell next to it and uses it everywhere, over and over, so the scores spread out from the treasure. It only has 193 weights and trained on 200 mazes in about 4 minutes.
 
 ![Wins on new mazes while training](images/win_rate.png)
 
-## Limits
-
 It's made for 8x8 mazes. I tried 16x16 without retraining and it was hit or miss, one run won almost all of them and another won none.
 
-## Run it
+## Try it yourself
 
 ```bash
 git clone https://github.com/Giogioanni/pirate-ai-agent.git
@@ -39,11 +29,4 @@ pip install -r requirements.txt
 jupyter notebook pirate_ai.ipynb
 ```
 
-Then click Run > Run All Cells. Tested with Python 3.13.
-
-## Files
-
-- `pirate_ai.ipynb` - the model, training and results
-- `TreasureMaze.py` - the rules and the random mazes
-- `GameExperience.py` - stores past moves for training
-- `docs/` - the page where you can watch it play
+Then click Run > Run All Cells. Tested with Python 3.13. The maze rules are in `TreasureMaze.py`, and everything about the model is in the notebook.
